@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euler's Bridges Puzzle Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        #gameCanvas {
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .instructions {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            color: #555;
+        }
+
+        .instructions h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .instructions ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌉 Euler's Bridges Puzzle</h1>
+        <canvas id="gameCanvas"></canvas>
+        <div class="instructions">
+            <h2>How to Play</h2>
+            <ul>
+                <li><strong>Start:</strong> Click on any node to begin your journey</li>
+                <li><strong>Move:</strong> Click on adjacent nodes to traverse bridges</li>
+                <li><strong>Rules:</strong> Each bridge can only be used once - it crumbles after crossing</li>
+                <li><strong>Sinking:</strong> Nodes with no remaining bridges will sink</li>
+                <li><strong>Win:</strong> Successfully traverse all bridges without getting stuck</li>
+                <li><strong>Lose:</strong> If you're stuck but unsunk nodes remain, you lose</li>
+            </ul>
+        </div>
+    </div>
+    <script type="module">
+        // Log module loading
+        console.log('Loading game module...');
+
+        import('./game/main.js').catch(error => {
+            console.error('Failed to load game module:', error);
+            // Show error on canvas
+            const canvas = document.getElementById('gameCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'red';
+                ctx.font = '20px Arial';
+                ctx.fillText('Error loading game. Check console.', 50, 100);
+                console.error('Full error:', error);
+            }
+        });
+    </script>
+</body>
+
+</html>
