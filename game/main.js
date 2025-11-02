@@ -1,7 +1,7 @@
 // Main orchestration file
 import { CONFIG, DEFAULT_GRAPH } from './core/constants.js';
 import { GameState } from './core/state.js';
-import { getDefaultGraph, getNodeAtPosition, canMoveToNode } from './core/logic.js';
+import { getDefaultGraph, getNodeAtPosition, canMoveToNode, screenToWorld, getGraphCenter } from './core/logic.js';
 import { InputSystem } from './systems/input.js';
 import { AudioSystem } from './systems/audio.js';
 import { RippleSystem } from './systems/ripples.js';
@@ -64,8 +64,14 @@ export class Game {
   handleClick(x, y) {
     if (!this.gameState.graph) return;
     
+    // Calculate graph center for proper coordinate conversion
+    const graphCenter = getGraphCenter(this.gameState.graph);
+    
+    // Convert screen coordinates to world coordinates (isometric inverse)
+    const world = screenToWorld(x, y, this.canvas.width, this.canvas.height, graphCenter);
+    
     const nodeRadius = CONFIG.NODE_RADIUS + 10; // Add some click padding
-    const nodeId = getNodeAtPosition(this.gameState.graph, x, y, nodeRadius);
+    const nodeId = getNodeAtPosition(this.gameState.graph, world.x, world.y, nodeRadius);
     
     if (nodeId === null) return;
     

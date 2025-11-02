@@ -4,21 +4,29 @@ export const CONFIG = {
   CANVAS_WIDTH: 800,
   CANVAS_HEIGHT: 600,
   
+  // 3D Perspective settings
+  PERSPECTIVE_ANGLE: Math.PI / 6, // 30 degrees - pseudo-3D angle
+  PERSPECTIVE_SCALE_Y: 0.5, // Y-axis scaling for depth
+  PERSPECTIVE_OFFSET: 0.3, // Offset for isometric look
+  
   // Node settings (platforms)
   NODE_RADIUS: 35,
   NODE_SELECTED_RADIUS: 40,
   NODE_SINKING_SPEED: 2,
-  PLATFORM_HEIGHT: 10,
+  PLATFORM_HEIGHT: 15,
   
   // Edge/Bridge settings (logs)
   LOG_WIDTH: 12,
+  LOG_HEIGHT: 8, // Height in 3D view
   LOG_CRUMBLE_DURATION: 800, // ms - how long burning takes
   BURN_ANIMATION_SPEED: 0.02,
   
   // Character settings
   CHARACTER_SIZE: 18,
+  CHARACTER_HEIGHT: 24, // Height of character in 3D
   CHARACTER_SPEED: 2.5,
-  CHARACTER_ANIMATION_SPEED: 0.15,
+  RUN_CYCLE_SPEED: 0.6, // Speed of running cycle (animations per second)
+  RUN_FRAMES: 8, // Number of frames in running cycle
   
   // Colors
   COLORS: {
